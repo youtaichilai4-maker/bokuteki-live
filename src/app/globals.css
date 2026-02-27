@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5e6c8;
+  --paper-light: #faf3e6;
+  --ink: #1a1410;
+  --ink-light: #3d3325;
+  --ink-faded: rgba(26, 20, 16, 0.35);
+  --rule: #3d3325;
+  --accent-red: #8b1a1a;
+  --dark-bg: #0a0806;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-light: var(--paper-light);
+  --color-ink: var(--ink);
+  --color-ink-light: var(--ink-light);
+  --color-ink-faded: var(--ink-faded);
+  --color-rule: var(--rule);
+  --color-accent-red: var(--accent-red);
+  --color-dark-bg: var(--dark-bg);
+  --font-masthead: var(--font-masthead);
+  --font-headline: var(--font-headline);
+  --font-body: var(--font-body);
+  --font-japanese: var(--font-japanese);
+  --font-filler: var(--font-filler);
+}
+
+/* Paper texture background — CSS only */
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.paper-texture {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(139, 119, 86, 0.03) 1px,
+      rgba(139, 119, 86, 0.03) 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(139, 119, 86, 0.02) 1px,
+      rgba(139, 119, 86, 0.02) 2px
+    ),
+    radial-gradient(
+      ellipse at 30% 20%,
+      rgba(160, 140, 100, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 70% 80%,
+      rgba(120, 100, 70, 0.06) 0%,
+      transparent 50%
+    );
+}
+
+/* Newspaper rules (lines) */
+.rule-thin {
+  border-top: 1px solid var(--rule);
+}
+
+.rule-thick {
+  border-top: 3px solid var(--ink);
+}
+
+.rule-double {
+  border-top: 3px double var(--ink);
+}
+
+.rule-bottom-thin {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rule-bottom-thick {
+  border-bottom: 3px solid var(--ink);
+}
+
+/* Drop cap */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-headline), serif;
+  font-size: 3.5em;
+  line-height: 0.8;
+  padding-right: 0.08em;
+  padding-top: 0.05em;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* Newspaper column text */
+.newspaper-text {
+  font-family: var(--font-body), serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Filler text — dense English columns around the main article
+   Uses Newsreader for authentic newspaper body feel (high stroke contrast) */
+.filler-text {
+  font-family: var(--font-filler), serif;
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--ink-faded);
+  columns: 2;
+  column-gap: 1em;
+  column-rule: 1px solid rgba(61, 51, 37, 0.15);
+}
+
+.filler-text-single {
+  font-family: var(--font-filler), serif;
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--ink-faded);
+}
+
+/* Filler headlines use Playfair Display for high-contrast Didone drama */
+.filler-headline {
+  font-family: var(--font-headline), serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+}
+
+/* Column dividers */
+.column-divider {
+  column-rule: 1px solid var(--rule);
+}
+
+/* Aged ink effect on headlines */
+.aged-ink {
+  color: var(--ink);
+  text-shadow: 0.5px 0.5px 0px rgba(61, 51, 37, 0.3);
+}
+
+/* Main article highlight — stands out from filler */
+.main-article-highlight {
+  position: relative;
+}
+
+.main-article-highlight::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: rgba(245, 230, 200, 0.4);
+  border: 1px solid rgba(61, 51, 37, 0.1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Fold line visual hint */
+.fold-line {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.06) 48%,
+    rgba(0, 0, 0, 0.12) 50%,
+    rgba(0, 0, 0, 0.06) 52%,
+    transparent 100%
+  );
+}
+
+/* Skip animation button */
+.skip-btn {
+  backdrop-filter: blur(4px);
+  transition: opacity 0.3s ease;
+}
