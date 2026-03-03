@@ -7,6 +7,57 @@ import {
   weatherReport,
   fillerArticles,
 } from "@/data/content";
+import type { ContentBlock } from "@/types/content";
+
+function ArticleContentRenderer({ content }: { content: ContentBlock[] }) {
+  return (
+    <>
+      {content.map((item, i) => {
+        if (typeof item === 'string') {
+          return (
+            <p
+              key={i}
+              className={`mb-4 ${i === 0 ? "drop-cap" : ""}`}
+            >
+              {item}
+            </p>
+          );
+        }
+        if (item.type === 'image') {
+          return (
+            <figure key={i} className="mb-4">
+              <img
+                src={item.src}
+                alt={item.caption || ""}
+                className="w-full h-auto grayscale contrast-125 brightness-90 sepia-[.3] border border-ink/20"
+              />
+              {item.caption && (
+                <figcaption className="text-xs text-center font-[family-name:var(--font-body)] mt-1 italic opacity-80">
+                  {item.caption}
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+        if (item.type === 'link') {
+          return (
+            <div key={i} className="mb-4 text-center">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block border-2 border-ink px-4 py-2 font-[family-name:var(--font-japanese)] text-sm font-bold hover:bg-ink hover:text-paper transition-colors"
+              >
+                {item.text}
+              </a>
+            </div>
+          );
+        }
+        return null;
+      })}
+    </>
+  );
+}
 
 function FillerArticle({
   headline,
@@ -98,14 +149,7 @@ export function FrontPage() {
                 {/* Main body — 2 cols */}
                 <div className="md:col-span-2">
                   <div className="newspaper-text font-[family-name:var(--font-japanese)]">
-                    {mainArticle.body.map((para, i) => (
-                      <p
-                        key={i}
-                        className={`mb-4 ${i === 0 ? "drop-cap" : ""}`}
-                      >
-                        {para}
-                      </p>
-                    ))}
+                    <ArticleContentRenderer content={mainArticle.body} />
                   </div>
                 </div>
 
@@ -120,14 +164,36 @@ export function FrontPage() {
                       {sideArticles[0].headline}
                     </ArticleHeadline>
                     <div className="rule-thin mb-3" />
-                    {sideArticles[0].body.map((line, i) => (
-                      <p
-                        key={i}
-                        className="font-[family-name:var(--font-japanese)] text-sm mb-1 text-center font-bold"
-                      >
-                        {line}
-                      </p>
-                    ))}
+                    {sideArticles[0].body.map((line, i) => {
+                      if (typeof line === "string") {
+                        return (
+                          <p
+                            key={i}
+                            className="font-[family-name:var(--font-japanese)] text-sm mb-1 text-center font-bold"
+                          >
+                            {line}
+                          </p>
+                        );
+                      }
+                      if (line.type === "link") {
+                        return (
+                          <p
+                            key={i}
+                            className="font-[family-name:var(--font-japanese)] text-sm mb-1 text-center font-bold"
+                          >
+                            <a
+                              href={line.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:text-ink/70"
+                            >
+                              {line.text}
+                            </a>
+                          </p>
+                        );
+                      }
+                      return null;
+                    })}
                   </div>
 
                   {/* Side article */}
@@ -138,14 +204,19 @@ export function FrontPage() {
                     {sideArticles[1].headline}
                   </ArticleHeadline>
                   <div className="rule-thin mb-2" />
-                  {sideArticles[1].body.map((para, i) => (
-                    <p
-                      key={i}
-                      className="newspaper-text font-[family-name:var(--font-japanese)] text-sm mb-3"
-                    >
-                      {para}
-                    </p>
-                  ))}
+                  {sideArticles[1].body.map((para, i) => {
+                    if (typeof para === "string") {
+                      return (
+                        <p
+                          key={i}
+                          className="newspaper-text font-[family-name:var(--font-japanese)] text-sm mb-3"
+                        >
+                          {para}
+                        </p>
+                      );
+                    }
+                    return null;
+                  })}
                 </div>
               </div>
             </NewspaperSection>

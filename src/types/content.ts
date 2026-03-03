@@ -1,7 +1,12 @@
+export type ContentBlock = 
+  | string 
+  | { type: "image"; src: string; caption?: string }
+  | { type: "link"; text: string; url: string };
+
 export interface Article {
   headline: string;
   subheadline?: string;
-  body: string[];
+  body: ContentBlock[];
   byline?: string;
   dateline?: string;
 }

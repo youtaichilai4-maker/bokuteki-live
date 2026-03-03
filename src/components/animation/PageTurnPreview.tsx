@@ -63,11 +63,16 @@ export function PageTurnPreview() {
             )}
             <div className="rule-thin mb-1" />
             <div className="text-[5px] md:text-[8px] font-[family-name:var(--font-japanese)] leading-[1.4] text-justify">
-              {mainArticle.body.slice(0, 2).map((p, i) => (
-                <p key={i} className="mb-1">
-                  {p}
-                </p>
-              ))}
+              {mainArticle.body.slice(0, 4).map((p, i) => {
+                if (typeof p === "string") {
+                  return (
+                    <p key={i} className="mb-1">
+                      {p}
+                    </p>
+                  );
+                }
+                return null;
+              })}
             </div>
 
             {/* Live info box */}
@@ -75,14 +80,29 @@ export function PageTurnPreview() {
               <h3 className="font-[family-name:var(--font-japanese)] text-[7px] md:text-[10px] font-bold text-center mb-0.5">
                 {sideArticles[0].headline}
               </h3>
-              {sideArticles[0].body.map((line, i) => (
-                <p
-                  key={i}
-                  className="font-[family-name:var(--font-japanese)] text-[6px] md:text-[8px] text-center font-bold"
-                >
-                  {line}
-                </p>
-              ))}
+              {sideArticles[0].body.map((line, i) => {
+                if (typeof line === "string") {
+                  return (
+                    <p
+                      key={i}
+                      className="font-[family-name:var(--font-japanese)] text-[6px] md:text-[8px] text-center font-bold"
+                    >
+                      {line}
+                    </p>
+                  );
+                }
+                if (line.type === "link") {
+                  return (
+                    <p
+                      key={i}
+                      className="font-[family-name:var(--font-japanese)] text-[6px] md:text-[8px] text-center font-bold"
+                    >
+                      {line.text}
+                    </p>
+                  );
+                }
+                return null;
+              })}
             </div>
           </div>
 

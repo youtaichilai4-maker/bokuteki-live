@@ -15,19 +15,32 @@ export const mainArticle: Article = {
   dateline: "京都",
   body: [
     "京都のライブハウス「ホンキートンク」にて、アカペラグループ「牧歌的な家」が最後のステージに立つことが判明した。関係者への取材によると、メンバーは長い協議の末にこの決断に至ったという。",
+    { type: "image", src: "/images/S__173006881.jpg", caption: "会場となるHonky Tonk" },
     "牧歌的な家は、アメリカの人気アカペラグループ Home Free のカバーバンドとして結成。その力強いハーモニーとユーモアあふれるパフォーマンスで、多くのファンを魅了してきた。",
+    { type: "image", src: "/images/S__173006889.jpg", caption: "店内はアメリカンな雰囲気" },
     "最終公演は2026年3月27日（金）、京都・ホンキートンクにて開催される。チケット情報は追って発表されるとのこと。長年の活動に幕を下ろすこの歴史的イベントに、ファンからは既に大きな反響が寄せられている。",
+    { type: "link", text: "特設サイトはこちら", url: "https://bokuteki-live.vercel.app/" },
+    { type: "image", src: "/images/S__173006898.jpg" },
     "「最後のステージだからこそ、全力で楽しんでもらいたい」——メンバーからのコメントが紙面に届いた。会場には限定グッズの販売も予定されており、まさにファン必見の一夜となりそうだ。",
+    { type: "link", text: "参加希望アンケートフォーム", url: "https://forms.gle/Kb5ZCrAJZKM4RbwF7" },
+    { type: "image", src: "/images/S__173006899.jpg" },
+    { type: "image", src: "/images/S__173006910.jpg" },
+    { type: "image", src: "/images/S__173006914.jpg" },
+    { type: "image", src: "/images/S__173006915.jpg" },
+    { type: "image", src: "/images/S__173006917.jpg" },
   ],
 };
 
 export const sideArticles: Article[] = [
   {
-    headline: "LAST LIVE 詳細発表",
+    headline: "Live Information",
     body: [
-      "日時：2026年3月27日（金）",
-      "会場：ホンキートンク京都",
-      "開場 18:30 / 開演 19:00",
+      "日時：3/27(金) 14:30-",
+      "場所：Honky Tonk",
+      "地下鉄国際会館駅から徒歩15分",
+      { type: "link", text: "📍 Google Maps", url: "https://maps.app.goo.gl/FGsjrMtkqwKu9FrRA?g_st=ic" },
+      "料金：3000円",
+      "(ワンドリンク、軽食付)",
     ],
   },
   {
