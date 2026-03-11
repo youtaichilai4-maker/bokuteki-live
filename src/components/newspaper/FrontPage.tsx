@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Masthead } from "./Masthead";
 import { ArticleHeadline } from "@/components/ui/ArticleHeadline";
 import { NewspaperSection } from "@/components/ui/NewspaperSection";
@@ -240,6 +241,24 @@ export function FrontPage() {
             </div>
           ))}
         </NewspaperSection>
+
+        {/* "Experience the live" button */}
+        <div className="rule-double mt-10" />
+        <div className="py-12 md:py-16 text-center bg-ink/[0.03]">
+          <p className="text-sm md:text-base text-ink-light font-[family-name:var(--font-japanese)] mb-4 tracking-wider">
+            ▼ 入場認証が必要です ▼
+          </p>
+          <Link
+            href="/game"
+            className="inline-block bg-ink text-paper border-4 border-ink px-14 md:px-20 py-6 md:py-7 font-[family-name:var(--font-japanese)] text-2xl md:text-3xl font-black hover:bg-transparent hover:text-ink transition-colors tracking-widest shadow-lg"
+          >
+            ライブを体験してみる
+          </Link>
+          <p className="mt-4 text-xs text-ink-faded font-[family-name:var(--font-japanese)] tracking-wide">
+            ※ 認証完了後、会場情報が表示されます
+          </p>
+        </div>
+        <div className="rule-double" />
 
         <div className="rule-thin mt-4" />
         <p className="text-center text-xs font-[family-name:var(--font-body)] tracking-[0.2em] uppercase py-3 text-ink-light">
